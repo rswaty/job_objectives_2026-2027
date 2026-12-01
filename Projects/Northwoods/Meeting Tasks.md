@@ -9,7 +9,7 @@ Quick capture from meetings. Move durable work into project notes when it grows.
 
 ## Open
 
-- [ ] Run forest canopy/dist code for owners in Baraga County — see [[Projects/Northwoods/Forest Canopy Cover, Disturbance and Ownership patterns|canopy / ownership note]]
+- [x] Run forest canopy/dist code for owners in Baraga County — see [[Projects/Northwoods/Forest Canopy Cover, Disturbance and Ownership patterns|canopy / ownership note]] ✅ 2026-12-01
 - [ ] Set up meeting with John Den Uyl (optional) — MI DNR, LANDFIRE sclass for biomass regulations / FSC
 - [ ] Set up short meeting with Melissa Clark about Keweenaw work
 - [ ] Try a markets analysis — see notes on page 138 in notebook

@@ -39,7 +39,7 @@ Transition the code and processes at https://landfire-tnc.github.io/r_demos/ to 
 - [x] Reach out to Mark Buckner 📅 2026-11-24 ✅ 2026-11-18
 - [x] meet with Mark Buckner ✅ 2026-11-24
 - [ ] Put message saying that we are moving code and processes to R package on website
-- [ ] Wrote up document that assessed 1)what we would like that rlandfire does not do, 2) what would be stable to implement (few dependencies, stable) and 3) what is hard for people to do (e.g. not simple bar charts which are easy and people like to customize anyways)
+- [x] Wrote up document that assessed 1)what we would like that rlandfire does not do, 2) what would be stable to implement (few dependencies, stable) and 3) what is hard for people to do (e.g. not simple bar charts which are easy and people like to customize anyways) ✅ 2026-12-01
 - [ ] Updated Joe and Jim on conversation with Mark Buckner
 
 ### Continue work with the Conservation Data Lab
