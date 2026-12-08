@@ -16,6 +16,7 @@ Success means partners are happy with the forest cover-ownership analysis, Fire 
 - Forest cover–ownership: [[Projects/Northwoods/Forest Canopy Cover, Disturbance and Ownership patterns|canopy / ownership note]]
 - Fire Action Assessment: [[Projects/Northwoods/Fire Action Assessment|Fire Action Assessment]]
 - Meeting tasks: [[Projects/Northwoods/Meeting Tasks|Meeting Tasks]]
+- [x] attended Keweenaw ribbon cutting ceremony ✅ 2026-12-08
 
 #### Landscape Lab
 - [ ] add Che Nic to landscape lab
@@ -51,10 +52,12 @@ Prescribed-fire footprint mapping repo: https://github.com/rswaty/map_rx_fires
 - [x] Make review dashboard and share with Melanie, Sarah, Kori, Jim, etc. ✅ 2026-11-18
 - [ ] Contact Nancy French
 - [x] Met with Alvaro Galvan and shared my repo with him.  He shared his platform, https://platform.fuego.earth/burn-probability ✅ 2026-11-24
-- [ ] Prepared for meeting on December 2 🛫 2026-12-01
+- [x] Prepared for meeting on December 2 🛫 2026-12-01 ✅ 2026-12-08
 - [x] Participate in Payette NF Landscape Assessment call ✅ 2026-11-18
 
 ### Other
 - [x] Introduced Tim Boucher to Alvaro and shared his app ✅ 2026-11-24
 - [x] Made and shared wooded dune and swale data to INBU scientists and GIS team.  https://rswaty.github.io/wooded_dune_swale/outputs/wooded_dune_swale.html ✅ 2026-11-24
+- [x] Met with IBU staff to discuss Wooded Dune and Swale mapping-no follow up at this time.  They will download and explore LF data. ✅ 2026-12-08
+- [x] Met with Meaza Demisse RE: Science Coda feedback ✅ 2026-12-08
 

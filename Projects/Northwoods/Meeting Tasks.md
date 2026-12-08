@@ -13,6 +13,8 @@ Quick capture from meetings. Move durable work into project notes when it grows.
 - [ ] Set up meeting with John Den Uyl (optional) — MI DNR, LANDFIRE sclass for biomass regulations / FSC
 - [ ] Set up short meeting with Melissa Clark about Keweenaw work
 - [ ] Try a markets analysis — see notes on page 138 in notebook
+- [x] Prepared and delivered update presentation to Tracy Melvin ✅ 2026-12-08
+- [ ] Attended Ribbon Cutting Ceremony to support MIBU and Keweenaw work
 
 ## Done (retained for context)
 

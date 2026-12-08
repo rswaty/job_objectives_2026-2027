@@ -8,6 +8,11 @@ tags:
 ---
 # LANDFIRE Task 1 - Communicate about LANDFIRE
 
+## USFS
+
+- [ ] Serving as subject matter expert in RX plan writing workshop, MQT
+- [ ] 
+
 ### Develop relationships with non-federal collaborators
 
 Explore opportunities with organizations such as the Land Trust Alliance and state DNRs. Success means a pathway for connection and outreach is developed and 1–3 demo presentations are delivered.
@@ -76,4 +81,5 @@ Collaborate with Paul Charland. Success means the data-collection apps are devel
 ## Tribal Engagement
 
 - [x] Send Two Hearted Reserve shapefile to Eric Clark ✅ 2026-11-18
-- [ ] 
+- [ ] Participated in meeting with MIBU and Sault Tribe staff (Robin and Eric Clark)
+- [ ] Prepared assessment, maps and LANDFIRE data for Two Hearted River Watershed, shared with Clarks and MIBU

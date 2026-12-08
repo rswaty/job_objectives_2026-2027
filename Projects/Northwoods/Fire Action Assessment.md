@@ -11,9 +11,9 @@ Assessment work tied to fire / fuels decision support. Capture methods, data sou
 
 ## Tasks
 
-- [ ] Prepared to present to Tracy 📅 2026-12-01 ⏳
+- [x] Prepared to present to Tracy 📅 2026-12-01 ⏳ ✅ 2026-12-08
 - [ ] Prepared simple SyncroSim modeling idea for work with Tribes and that folds in hexes etc.
-- [ ] Updated Jim and Kim on status of grant proposal and what Tracy wants
+- [x] Updated Jim and Kim on status of grant proposal and what Tracy wants ✅ 2026-12-08
 
 ## Related
 
