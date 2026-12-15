@@ -2,9 +2,12 @@ name: Weekly update
 
 on:
   schedule:
-    # GitHub schedules are UTC. 13:00 UTC Tuesday is 8:00am US Eastern Standard
-    # Time and 9:00am US Eastern Daylight Time. Runs can start a few minutes late.
-    - cron: "0 13 * * 2"
+    # GitHub cron is UTC, and the top of the hour is often skipped or delayed
+    # until evening. Minute 17 is the quiet slot. 12:17–15:17 UTC Tuesday is
+    # 7:17–10:17am Eastern Standard Time (8:17–11:17am during daylight time).
+    # The script sends once. Wednesday 12:17 UTC catches a missed Tuesday.
+    - cron: "17 12-15 * * 2"
+    - cron: "17 12 * * 3"
   workflow_dispatch:
 
 permissions:
@@ -39,4 +42,18 @@ jobs:
           SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
           MAIL_FROM: ${{ secrets.MAIL_FROM }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
-        run: python3 scripts/weekly_update.py --send
+        run: |
+          git pull --ff-only
+          python3 scripts/weekly_update.py --send
+
+      - name: Record that the note was emailed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Weekly/*.md
+          if git diff --staged --quiet; then
+            echo "No send record to commit."
+          else
+            git commit -m "Record that the weekly update was emailed."
+            git push
+          fi

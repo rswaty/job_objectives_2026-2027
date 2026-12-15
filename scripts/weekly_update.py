@@ -13,9 +13,12 @@ import os
 import re
 import smtplib
 import sys
-from datetime import date, timedelta
+import uuid
+from datetime import date, datetime, timedelta
 from email.message import EmailMessage
+from email.utils import format_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 WEEKLY = ROOT / "Weekly"
@@ -25,7 +28,9 @@ SKIP_FILES = {"README - Start Here.md"}
 TASK_RE = re.compile(r"^(\s*)-\s\[[xX]\]\s+(.*)$")
 ACCOMP_RE = re.compile(r"^\s*-\s+Accomplishment:\s*(.+?)\s*$")
 DONE_RE = re.compile(r"✅\s*(\d{4}-\d{2}-\d{2})")
-DATE_MARK_RE = re.compile(r"[✅📅⏳]\s*\d{4}-\d{2}-\d{2}")
+DATE_MARK_RE = re.compile(r"[✅📅⏳🛫]\s*\d{4}-\d{2}-\d{2}")
+SENT_MARK = "*Emailed.*"
+EASTERN = ZoneInfo("America/New_York")
 WIKI_LABELED_RE = re.compile(r"\[\[([^|\]]+)\|([^\]]+)\]\]")
 WIKI_BARE_RE = re.compile(r"\[\[([^\]]+)\]\]")
 WEEKLY_NAME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})\.md$")
@@ -64,6 +69,7 @@ def clean_text(text: str) -> str:
     text = WIKI_LABELED_RE.sub(r"\2", text)
     text = WIKI_BARE_RE.sub(lambda m: Path(m.group(1)).name.removesuffix(".md"), text)
     text = DATE_MARK_RE.sub("", text)
+    text = re.sub(r"[⏳🛫]", "", text)
     text = re.sub(r"\s+", " ", text).strip(" \t-")
     if text and text[0].islower():
         text = text[0].upper() + text[1:]
@@ -130,7 +136,6 @@ def weekly_files() -> list[tuple[date, Path]]:
 def collect(today: date) -> tuple[date, dict[str, list[str]]]:
     prior = [item for item in weekly_files() if item[0] < today]
     week_start = prior[-1][0] if prior else today - timedelta(days=7)
-    prior_text = prior[-1][1].read_text(encoding="utf-8").lower() if prior else ""
     grouped: dict[str, list[str]] = {}
     for path in sorted(ROOT.rglob("*.md")):
         if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
@@ -139,11 +144,7 @@ def collect(today: date) -> tuple[date, dict[str, list[str]]]:
             continue
         section = section_for(path)
         for done_on, bullet in parse_tasks(path.read_text(encoding="utf-8")):
-            if done_on > today or done_on < week_start:
-                continue
-            if done_on == week_start and bullet.lower()[:48] in prior_text:
-                continue
-            if week_start < done_on <= today or done_on == week_start:
+            if week_start < done_on <= today:
                 grouped.setdefault(section, [])
                 if bullet not in grouped[section]:
                     grouped[section].append(bullet)
@@ -177,6 +178,21 @@ def render(today: date, week_start: date, grouped: dict[str, list[str]]) -> str:
 
 def note_path(today: date) -> Path:
     return WEEKLY / f"{today.isoformat()}.md"
+
+
+def note_date(explicit: str | None) -> date:
+    """Use US Eastern time. A late Wednesday-morning run still finishes Tuesday."""
+    if explicit:
+        return date.fromisoformat(explicit)
+    now = datetime.now(EASTERN)
+    today = now.date()
+    if today.weekday() == 2 and now.hour < 12:
+        tuesday = today - timedelta(days=1)
+        path = note_path(tuesday)
+        already = path.exists() and SENT_MARK in path.read_text(encoding="utf-8")
+        if not already:
+            return tuesday
+    return today
 
 
 def subject_and_body(text: str) -> tuple[str, str]:
@@ -240,13 +256,20 @@ def send_email(text: str) -> None:
     message["Subject"] = subject
     message["From"] = mail_from
     message["To"] = mail_to
+    message["Date"] = format_datetime(datetime.now(EASTERN))
+    message["Message-ID"] = f"<{uuid.uuid4()}@{mail_from.split('@')[-1]}>"
+    message["X-Auto-Response-Suppress"] = "All"
     message.set_content(body)
     message.add_alternative(to_html(body), subtype="html")
-    with smtplib.SMTP(host, port, timeout=30) as smtp:
+    with smtplib.SMTP(host, port, timeout=60) as smtp:
+        smtp.ehlo()
         smtp.starttls()
+        smtp.ehlo()
         smtp.login(username, password)
-        smtp.send_message(message)
-    print(f"Sent weekly update to {mail_to}")
+        refused = smtp.send_message(message, from_addr=mail_from, to_addrs=[mail_to])
+    if refused:
+        sys.exit(f"SMTP refused recipients: {sorted(refused)}")
+    print(f"SMTP accepted the weekly update for {mail_to}")
 
 
 def build(today: date) -> str | None:
@@ -264,7 +287,7 @@ def main() -> None:
     parser.add_argument("--write", action="store_true", help="Write Weekly/YYYY-MM-DD.md if it does not already exist.")
     parser.add_argument("--send", action="store_true", help="Email the note for this date.")
     args = parser.parse_args()
-    today = date.fromisoformat(args.date) if args.date else date.today()
+    today = note_date(args.date)
     path = note_path(today)
 
     if args.print_note:
@@ -287,7 +310,13 @@ def main() -> None:
         if not path.exists():
             print(f"No note at {path.relative_to(ROOT)}; nothing to send.")
             return
-        send_email(path.read_text(encoding="utf-8"))
+        text = path.read_text(encoding="utf-8")
+        if SENT_MARK in text:
+            print(f"Already emailed {path.relative_to(ROOT)}; not sending again.")
+            return
+        send_email(text)
+        path.write_text(text.rstrip() + "\n" + SENT_MARK + "\n", encoding="utf-8")
+        print(f"Recorded send on {path.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":
