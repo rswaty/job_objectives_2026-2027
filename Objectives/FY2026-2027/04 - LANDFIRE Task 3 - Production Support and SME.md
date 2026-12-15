@@ -9,6 +9,8 @@ tags:
 ---
 # LANDFIRE Task 3 - Production Support and Subject Matter Expertise
 
+- [x] Participated in AI call with TNC and Inga ✅ 2026-12-15
+
 ### Support improvement, application, and delivery of BPS
 
 Focus on adding Indigenous Knowledge through collaboration with Evan Larson at the University of Wisconsin–Platteville.

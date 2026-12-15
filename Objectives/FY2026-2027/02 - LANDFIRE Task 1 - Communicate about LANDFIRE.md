@@ -10,8 +10,8 @@ tags:
 
 ## USFS
 
-- [ ] Serving as subject matter expert in RX plan writing workshop, MQT
-- [ ] 
+- [x] Serving as subject matter expert in RX plan writing workshop, MQT.  Follow up regarding plantations, shared new assessments with multiple participants ✅ 2026-12-15
+- [x] Participated in interview by Morgan Graboski of Bard College about wildfire policy ✅ 2026-12-15
 
 ### Develop relationships with non-federal collaborators
 
@@ -50,6 +50,9 @@ Transition the code and processes at https://landfire-tnc.github.io/r_demos/ to 
 ### Continue work with the Conservation Data Lab
 
 Develop a sustainable futuring leadership and administration model. Success means mentors are engaged and working with members to manage projects.
+
+- [x] Met with Rowan Stone regarding extension of drought dashboard ✅ 2026-12-15
+- [x] Met with Mollie Haremza to explore iNaturalist/TreeMap project ✅ 2026-12-15
 
 ### Develop LANDFIRE data-exploration tools
 

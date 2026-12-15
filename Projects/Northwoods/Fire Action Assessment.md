@@ -14,6 +14,8 @@ Assessment work tied to fire / fuels decision support. Capture methods, data sou
 - [x] Prepared to present to Tracy 📅 2026-12-01 ⏳ ✅ 2026-12-08
 - [ ] Prepared simple SyncroSim modeling idea for work with Tribes and that folds in hexes etc.
 - [x] Updated Jim and Kim on status of grant proposal and what Tracy wants ✅ 2026-12-08
+- [x] Met with Garrett Knowlton (UW-Madison), drafted up climate change rapid and robust methodolgies ✅ 2026-12-15
+- [x] Drafted Fire Action Assessment presentation for Tracy Melvin ✅ 2026-12-15
 
 ## Related
 
